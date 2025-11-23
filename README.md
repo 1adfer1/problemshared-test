@@ -13,6 +13,7 @@ Tiny Flask API to practice reviewing a pull request.
 - `POST /tasks` with JSON `{"title": "...", "description": "..."}` -> create task
 - `GET /tasks/<id>` -> returns one task
 - `DELETE /tasks/<id>` -> remove task
+- `POST /tasks/bulk-complete` with optional JSON `{"ids": [1,2,3]}` -> mark tasks done. If `ids` is omitted, completes everything.
 
 ## Review Exercise
 The `feature/bulk-complete` branch contains a deliberately flawed implementation. Review `git diff main...feature/bulk-complete` and note bugs, risks, and missing tests. A quick checklist is in `notes/pr-review.md`.
