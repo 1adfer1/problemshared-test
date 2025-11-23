@@ -56,6 +56,30 @@ def create_app() -> Flask:
         tasks.pop(idx)
         return "", 204
 
+    @app.post("/tasks/bulk-complete")
+    def bulk_complete():
+        """
+        Mark a batch of tasks as done. If no IDs are provided it will mark every task as done.
+        NOTE: This is intentionally minimal for the interview exercise.
+        """
+        body = request.get_json() or {}
+        ids = body.get("ids")
+
+        updated = []
+        # If ids is falsy we treat it as "complete everything"
+        if not ids:
+            for task in tasks:
+                task["done"] = True
+                updated.append(task)
+        else:
+            # No type validation - accepts anything that matches equality
+            for task in tasks:
+                if task["id"] in ids:
+                    task["done"] = True
+                    updated.append(task)
+
+        return jsonify({"updated": updated, "count": len(updated)})
+
     return app
 
 
